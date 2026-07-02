@@ -63,6 +63,13 @@ public class TetrominoSpawner : MonoBehaviour
         type = (TetrominoType)Random.Range(0, 7);
         Vector2Int[] shape = TetrominoData.Shapes[type];
 
+        // 生成不可の場合はゲームオーバー処理
+        if(!CanSpawn(shape)) 
+        {
+            GameManager.Instance.ChangeState(GameState.Result);
+            return;
+        }
+
         // 空の親オブジェクトを生成し、先に初期位置へ配置
         GameObject parent = new GameObject("Tetromino");
         parent.transform.position = MapManager.Instance.GetWorldPosition(5, 18);
@@ -78,5 +85,24 @@ public class TetrominoSpawner : MonoBehaviour
             block.transform.localPosition = new Vector3(pos.x * tileSize, pos.y * tileSize, 0);
             block.transform.localScale = Vector3.one * tileSize;
         }
+    }
+
+    // 生成可能かの判定
+    private bool CanSpawn(Vector2Int[] shape)
+    {
+        // 生成位置の座標をグリッド座標に変換し、既に埋まっていたら生成不可
+        foreach(var pos in shape)
+        {
+            Vector2Int gridPos = new Vector2Int(pos.x + 5, pos.y + 18);
+
+            CellData cell = MapManager.Instance.GetCell(gridPos.x, gridPos.y);
+
+            if(cell.isFilled)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
