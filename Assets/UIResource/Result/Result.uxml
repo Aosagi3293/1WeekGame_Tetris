@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Container" style="flex-grow: 1;">
+        <ui:Label text="Game Over" name="GameOverLabel" style="position: absolute; top: 20%; left: 20%; right: 20%; bottom: 65%; -unity-font-style: bold; font-size: 128px; -unity-text-align: middle-center;"/>
+        <ui:Label text="Score: 0" name="ScoreLabel" style="position: absolute; top: 40%; right: 20%; left: 20%; bottom: 40%; -unity-text-align: middle-center; font-size: 128px; -unity-font-style: bold;"/>
+        <ui:Label text="Space" name="SpaceLabel" style="position: absolute; top: 70%; left: 30%; right: 30%; bottom: 20%; -unity-font-style: bold; font-size: 100px; -unity-text-align: middle-center;"/>
+    </ui:VisualElement>
+</ui:UXML>

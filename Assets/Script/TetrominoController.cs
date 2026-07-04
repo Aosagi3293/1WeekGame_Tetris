@@ -84,7 +84,7 @@ public class TetrominoController : MonoBehaviour
         {
             softDropTimer = 0;
         }
-        if(Keyboard.current.spaceKey.isPressed) HardDrop();
+        if(Keyboard.current.spaceKey.wasPressedThisFrame) HardDrop();
     }
 
     // 指定方向に移動できるかのチェック

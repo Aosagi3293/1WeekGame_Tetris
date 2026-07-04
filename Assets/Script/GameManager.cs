@@ -34,10 +34,41 @@ public class GameManager : MonoBehaviour
     public void ChangeState(GameState newState)
     {
         currentState = newState;
+        Setting();
 
         if(newState == GameState.Start) Debug.Log("Game Start");
         if(newState == GameState.Play) Debug.Log("Game Play");
-        if(newState == GameState.Result) Debug.Log("Game Over");
+        if(newState == GameState.Result) Debug.Log("Game Result");
+    }
+
+    private void Setting()
+    {
+        switch(currentState)
+        {
+            case GameState.None:
+
+                break;
+            case GameState.Start:
+                UIManager.Instance.StartUISetting();
+
+                break;
+            case GameState.Play:
+                UIManager.Instance.PlayUISetting();
+                // マップのリセット
+                MapManager.Instance.ResetMap();
+                GridManager.Instance.ResetGrid();
+                TetrominoSpawner.Instance.ClearTetrominos();
+                // スコアのリセット
+                ScoreManager.Instance.ResetScore();
+                // 最初のテトリミノを生成
+                TetrominoSpawner.Instance.Spawn();
+
+                break;
+            case GameState.Result:
+                UIManager.Instance.ResultUISetting();
+
+                break;
+        }
     }
 }
 

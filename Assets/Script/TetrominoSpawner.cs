@@ -44,21 +44,49 @@ public static class TetrominoData
 
 public class TetrominoSpawner : MonoBehaviour
 {
+    public static TetrominoSpawner Instance;
+
     public GameObject blockPrefab;
 
     private float tileSize;
 
     [SerializeField] private TetrominoType type;
 
+    private List<GameObject> tetrominos = new List<GameObject>();
+
+    private void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     private void Start()
     {
         tileSize = GameSettings.Instance.TileSize;
-        Spawn();
+    }
+
+    // すべてのテトリミノを削除
+    public void ClearTetrominos()
+    {
+        foreach(var tetromino in tetrominos)
+        {
+            Destroy(tetromino);
+        }
+
+        tetrominos.Clear();
     }
 
     // ブロックの生成
     public void Spawn()
     {
+        if(GameManager.Instance.currentState != GameState.Play) return;
+
         // タイプの決定と形状データの取得
         type = (TetrominoType)Random.Range(0, 7);
         Vector2Int[] shape = TetrominoData.Shapes[type];
@@ -73,6 +101,7 @@ public class TetrominoSpawner : MonoBehaviour
         // 空の親オブジェクトを生成し、先に初期位置へ配置
         GameObject parent = new GameObject("Tetromino");
         parent.transform.position = MapManager.Instance.GetWorldPosition(5, 18);
+        tetrominos.Add(parent);
 
         // コントローラーの追加とデータのディープコピー
         TetrominoController controller = parent.AddComponent<TetrominoController>();
