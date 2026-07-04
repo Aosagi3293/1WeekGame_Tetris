@@ -18,6 +18,11 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
+    public void ResetScore()
+    {
+        score = 0;
+    }
+
     // スコア加算
     public void AddScore(int lineCount)
     {

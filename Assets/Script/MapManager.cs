@@ -32,7 +32,7 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void ResetMap()
     {
         MapBuild();
     }
@@ -42,6 +42,19 @@ public class MapManager : MonoBehaviour
     {
         grid = new CellData[width, height];
 
+        // 既存のブロックを削除し初期化
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                if (grid[x, y] != null && grid[x, y].block != null)
+                {
+                    Destroy(grid[x, y].block.gameObject);
+                }
+            }
+        }
+
+        // グリッドの生成
         for(int x = 0; x < width; x++)
         {
             for(int y = 0; y < height; y++)

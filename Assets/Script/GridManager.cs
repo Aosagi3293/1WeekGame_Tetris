@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class GridManager : MonoBehaviour
 {
+    public static GridManager Instance {get; private set;}
+
     private int width;
     private int height;
     private float tileSize;
@@ -14,6 +16,18 @@ public class GridManager : MonoBehaviour
     [SerializeField] private float xOffset = -0.5f;
     [SerializeField] private float yOffset = -0.5f;
 
+    private void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     private void Start()
     {
         width = GameSettings.Instance.Width;
@@ -21,6 +35,16 @@ public class GridManager : MonoBehaviour
         tileSize = GameSettings.Instance.TileSize;
 
         lineWidth = GameSettings.Instance.lineWidth * tileSize;
+    }
+
+    // グリッドのリセット
+    public void ResetGrid()
+    {
+        // 既存のラインを削除
+        foreach (Transform child in transform)
+        {
+            Destroy(child.gameObject);
+        }
 
         CreateVerticalLines();
         CreateHorizontalLines();
