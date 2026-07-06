@@ -21,6 +21,8 @@ public class ScoreManager : MonoBehaviour
     public void ResetScore()
     {
         score = 0;
+
+        PlayUI.Instance.UpdateScore();
     }
 
     // スコア加算
@@ -41,6 +43,8 @@ public class ScoreManager : MonoBehaviour
                 score += 80;
                 break;
         }
+
+        PlayUI.Instance.UpdateScore();
 
         Debug.Log($"Score : {score}");
     }

@@ -5,6 +5,7 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance {get; private set;}
 
     [SerializeField] private GameObject startUI;
+    [SerializeField] private GameObject playUI;
     [SerializeField] private GameObject resultUI;
 
     private void Awake()
@@ -23,6 +24,7 @@ public class UIManager : MonoBehaviour
     public void StartUISetting()
     {
         IsSetActiveStartUI(true);
+        IsSetActivePlayUI(false);
         IsSetActiveResultUI(false);
     }
 
@@ -30,6 +32,7 @@ public class UIManager : MonoBehaviour
     public void PlayUISetting()
     {
         IsSetActiveStartUI(false);
+        IsSetActivePlayUI(true);
         IsSetActiveResultUI(false);
     }
 
@@ -37,6 +40,7 @@ public class UIManager : MonoBehaviour
     public void ResultUISetting()
     {
         IsSetActiveStartUI(false);
+        IsSetActivePlayUI(false);
         IsSetActiveResultUI(true);
         ResultUI.Instance.UpdateScore();
     }
@@ -45,6 +49,13 @@ public class UIManager : MonoBehaviour
     private void IsSetActiveStartUI(bool isActive)
     {
         startUI.SetActive(isActive);
+    }
+
+    // プレイ画面の表示/非表示を切り替えるメソッド
+    
+    private void IsSetActivePlayUI(bool isActive)
+    {
+        playUI.SetActive(isActive);
     }
 
     // リザルト画面の表示/非表示を切り替えるメソッド
