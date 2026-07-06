@@ -8,13 +8,11 @@ public class GridManager : MonoBehaviour
     private int height;
     private float tileSize;
 
+    private float xOffset;
+    private float yOffset;
+
     [SerializeField] private Material lineMaterial;
     [SerializeField] private float lineWidth = 0.03f;
-
-    // 生成時の誤差を修正
-    [Header("Grid Position Settings")]
-    [SerializeField] private float xOffset = -0.5f;
-    [SerializeField] private float yOffset = -0.5f;
 
     private void Awake()
     {
@@ -33,6 +31,9 @@ public class GridManager : MonoBehaviour
         width = GameSettings.Instance.Width;
         height = GameSettings.Instance.Height;
         tileSize = GameSettings.Instance.TileSize;
+
+        xOffset = GameSettings.Instance.XOffset;
+        yOffset = GameSettings.Instance.YOffset;
 
         lineWidth = GameSettings.Instance.lineWidth * tileSize;
     }

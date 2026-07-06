@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="Container" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);">
-        <ui:Label text="テトリス" parse-escape-sequences="false" name="Title" style="top: 20%; left: 20%; bottom: 70%; right: 20%; position: absolute; -unity-font-style: bold; font-size: 128px; -unity-text-align: middle-center;"/>
-        <ui:Label text="Space" name="SpaceLabel" style="position: absolute; top: 70%; left: 30%; right: 30%; bottom: 20%; -unity-font-style: bold; font-size: 100px; -unity-text-align: middle-center;"/>
+        <ui:Label text="テトリス" parse-escape-sequences="false" name="Title" style="top: 20%; left: 20%; bottom: 70%; right: 20%; position: absolute; -unity-font-style: bold; font-size: 128px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
+        <ui:Label text="Space" name="SpaceLabel" style="position: absolute; top: 70%; left: 30%; right: 30%; bottom: 20%; -unity-font-style: bold; font-size: 100px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
     </ui:VisualElement>
 </ui:UXML>
