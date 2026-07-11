@@ -38,15 +38,18 @@ public class GridManager : MonoBehaviour
         lineWidth = GameSettings.Instance.lineWidth * tileSize;
     }
 
-    // グリッドのリセット
-    public void ResetGrid()
+    public void DestroyGrid()
     {
         // 既存のラインを削除
         foreach (Transform child in transform)
         {
             Destroy(child.gameObject);
         }
+    }
 
+    // グリッドのリセット
+    public void ResetGrid()
+    {
         CreateVerticalLines();
         CreateHorizontalLines();
     }

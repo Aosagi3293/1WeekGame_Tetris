@@ -57,7 +57,6 @@ public class GameManager : MonoBehaviour
                 // マップのリセット
                 MapManager.Instance.ResetMap();
                 GridManager.Instance.ResetGrid();
-                TetrominoSpawner.Instance.ClearTetrominos();
                 // スコアのリセット
                 ScoreManager.Instance.ResetScore();
                 // 最初のテトリミノを生成
@@ -65,6 +64,9 @@ public class GameManager : MonoBehaviour
 
                 break;
             case GameState.Result:
+                GridManager.Instance.DestroyGrid();
+                TetrominoSpawner.Instance.ClearTetrominos();
+
                 UIManager.Instance.ResultUISetting();
 
                 break;
